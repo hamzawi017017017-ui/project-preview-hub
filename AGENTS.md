@@ -61,3 +61,5 @@ use the editor.
 - Unified search matches and highlights via `normalizeWithMap` in `quran-search.ts`, so diacritic-free queries highlight the original diacritized words.
 - Share-as-image draws on a canvas and uses @capacitor/share + filesystem on native (WebView has no Web Share for files).
 - The Android home-screen widget reads prayer times the prayer page pushes through the `PrayerWidget` plugin (SharedPreferences) and re-schedules itself after each prayer.
+- Recitation practice aligns speech-to-text against the ayah words with the pure `alignRecitation` in `src/quran/lib/recitation-check.ts` (tested), recomputed from the full transcript so partial results never double-count; speech uses `@capacitor-community/speech-recognition` on Android (RECORD_AUDIO) and Web Speech in browsers.
+- Memorization reminders (ids 3, 4) are scheduled inside `applyReminders`, because it cancels and re-creates every pending notification.

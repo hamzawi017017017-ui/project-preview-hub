@@ -69,6 +69,9 @@ export async function applyReminders(s: ReminderSettings, fromUser = false) {
     list.push({ id, title: t(title), body: t(body), schedule: { on: { hour, minute }, repeats: true, allowWhileIdle: true }, isExactNotification: exact, smallIcon: SMALL_ICON, iconColor: ICON_COLOR });
   };
   if (s.morningEnabled) daily(1, s.morningTime, "أذكار الصباح", "حان وقت أذكار الصباح، افتح التطبيق لقراءتها");
+  const hifz = loadHifzReminders();
+  if (hifz.memorizeEnabled) daily(3, hifz.memorizeTime, "ورد الحفظ", "حان وقت ورد الحفظ اليومي، افتح التطبيق لتبدأ");
+  if (hifz.reviewEnabled) daily(4, hifz.reviewTime, "ورد المراجعة", "حان وقت مراجعة ما حفظته اليوم");
   if (s.eveningEnabled) daily(2, s.eveningTime, "أذكار المساء", "حان وقت أذكار المساء، افتح التطبيق لقراءتها");
   halfHourSlots(new Date(), s).forEach((at, i) => {
     list.push({ id: 100 + i, title: t("تقوى القلوب"), body: t(REMINDER_TEXTS[(at.getHours() * 2 + (at.getMinutes() >= 30 ? 1 : 0)) % REMINDER_TEXTS.length] ?? ""), schedule: { at, allowWhileIdle: true }, isExactNotification: exact, smallIcon: SMALL_ICON, iconColor: ICON_COLOR });
@@ -83,4 +86,19 @@ export async function refreshRemindersOnStart() {
   } catch (e) {
     console.error("reminders", e);
   }
+}
+
+export interface HifzReminders { memorizeEnabled: boolean; memorizeTime: string; reviewEnabled: boolean; reviewTime: string }
+const HIFZ_KEY = "hifz-reminders";
+export function loadHifzReminders(): HifzReminders {
+  const base = { memorizeEnabled: false, memorizeTime: "06:00", reviewEnabled: false, reviewTime: "20:00" };
+  try { return { ...base, ...JSON.parse(localStorage.getItem(HIFZ_KEY) || "{}") }; } catch { return base; }
+}
+/** Saves the memorization reminders and re-creates all reminders; returns false when notifications are not allowed. */
+export async function saveHifzReminders(r: HifzReminders): Promise<boolean> {
+  localStorage.setItem(HIFZ_KEY, JSON.stringify(r));
+  if (!isNativeApp()) return false;
+  const ok = await requestPermission();
+  if (ok) await applyReminders(loadSettings(), true);
+  return ok;
 }

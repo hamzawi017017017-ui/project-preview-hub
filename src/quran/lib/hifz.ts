@@ -1,5 +1,5 @@
 /** Memorization plan rules: daily portion, spaced review and commitment streak. Pure functions, stored locally. */
-export interface HifzPlan { surah: number; nextAyah: number; ayahsPerDay: number; direction: "forward" | "backward" }
+export interface HifzPlan { surah: number; nextAyah: number; ayahsPerDay: number; direction: "forward" | "backward"; reviewPerDay?: number }
 export interface HifzSegment { id: string; surah: number; from: number; to: number; memorizedOn: string; stage: number; nextReview: string }
 
 /** Days after memorizing (then after each review) when a portion comes back for review. */
