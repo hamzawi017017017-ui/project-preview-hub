@@ -113,6 +113,12 @@ public class MainActivity extends BridgeActivity {
         WebSettings settings = webView.getSettings();
         // Ignore Android's font-scale/display-size overrides so CSS keeps its authored dimensions.
         settings.setTextZoom(100);
+        // Stop pinch/double-tap zoom so element sizes stay the same on every launch.
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setDisplayZoomControls(false);
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(false);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             webView.setForceDarkAllowed(false);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

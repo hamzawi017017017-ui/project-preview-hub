@@ -36,7 +36,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   forced-color-adjust: none;
   --background:      0 0% 100%;
   --foreground:      142 25% 15%;

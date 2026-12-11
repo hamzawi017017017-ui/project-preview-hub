@@ -33,7 +33,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --background:      43 42% 96%;
   --foreground:      142 25% 15%;
   --border:          39 24% 82%;
